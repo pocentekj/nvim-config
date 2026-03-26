@@ -150,9 +150,14 @@ local plugins = {
               ["<C-k>"] = "move_selection_previous",
             },
           },
+          vimgrep_arguments = { "rg", "--no-ignore", "--hidden", "--line-number", "--column", "--color", "never" },
         },
         pickers = {
-          find_files = { hidden = true, follow = true },
+          find_files = {
+            hidden = true,
+            follow = true,
+            find_command = { "fd", "-I", "-H", "-t", "f", "--strip-cwd-prefix" },
+          },
         },
         extensions = {
           ["ui-select"] = { require("telescope.themes").get_dropdown({}) },
