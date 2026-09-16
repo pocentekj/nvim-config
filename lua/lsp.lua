@@ -168,6 +168,28 @@ local function setup_cssls()
 end
 
 -- =========================
+-- Vue / TypeScript (VTSLS)
+-- =========================
+local function setup_vtsls()
+  local local_bin = vim.fn.getcwd() .. "/node_modules/.bin/vtsls"
+  local bin = (vim.fn.executable(local_bin) == 1) and local_bin or vim.fn.exepath("vtsls")
+
+  if bin == "" then
+    vim.notify("Vue LSP: install vtsls (typescript-language-server) (e.g. npm i -D vtsls)", vim.log.levels.WARN)
+    return
+  end
+
+  vim.lsp.config("vtsls", {
+    cmd = { bin, "--stdio" },
+    filetypes = { "vue" },
+    root_markers = { "package.json", ".git" },
+    capabilities = lsp_capabilities(),
+  })
+
+  vim.lsp.enable("vtsls")
+end
+
+-- =========================
 -- JSON
 -- =========================
 local function setup_jsonls()
@@ -266,6 +288,12 @@ vim.api.nvim_create_autocmd("FileType", {
   group = aug,
   pattern = { "css", "scss", "less" },
   callback = setup_cssls,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = aug,
+  pattern = { "vue" },
+  callback = setup_vtsls,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
