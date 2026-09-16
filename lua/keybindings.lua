@@ -28,3 +28,6 @@ vim.keymap.set("n", "<leader>z", function()
   vim.opt_local.wrap = not vim.opt_local.wrap:get()
   vim.opt_local.linebreak = vim.opt_local.wrap:get()
 end, { desc = "Toggle Zen wrap" })
+
+-- Make current file
+vim.keymap.set("n", "<leader>m", "<cmd>make %:r<CR>")
