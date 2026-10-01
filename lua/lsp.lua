@@ -148,12 +148,11 @@ end
 -- CSS / LESS / SCSS
 -- =========================
 local function setup_cssls()
-  -- preferuj lokalny bin, fallback na PATH
-  local local_bin = vim.fn.getcwd() .. "/node_modules/.bin/vscode-css-language-server"
-  local bin = (vim.fn.executable(local_bin) == 1) and local_bin or vim.fn.exepath("vscode-css-language-server")
+  local path = vim.fn.getcwd() .. "/node_modules/.bin/vscode-css-language-server"
+  local bin = (vim.fn.executable(path) == 1) and path or ""
 
   if bin == "" then
-    vim.notify("CSS LSP: install vscode-langservers-extracted (vscode-css-language-server)", vim.log.levels.WARN)
+    vim.notify("CSS LSP: install cssls (vscode-css-language-server) locally")
     return
   end
 
@@ -163,7 +162,6 @@ local function setup_cssls()
     root_markers = { "package.json", ".git" },
     capabilities = lsp_capabilities(),
   })
-
   vim.lsp.enable("cssls")
 end
 
@@ -175,7 +173,7 @@ local function setup_vtsls()
   local bin = (vim.fn.executable(local_bin) == 1) and local_bin or vim.fn.exepath("vtsls")
 
   if bin == "" then
-    vim.notify("Vue LSP: install vtsls (typescript-language-server) (e.g. npm i -D vtsls)", vim.log.levels.WARN)
+    vim.notify("Vue LSP: install vtsls (typescript-language-server) locally")
     return
   end
 
