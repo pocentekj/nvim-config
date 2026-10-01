@@ -150,13 +150,13 @@ local plugins = {
               ["<C-k>"] = "move_selection_previous",
             },
           },
-          vimgrep_arguments = { "rg", "--no-ignore", "--hidden", "--line-number", "--column", "--color", "never" },
+          vimgrep_arguments = { "rg", "--line-number", "--column", "--color", "never" },
         },
         pickers = {
           find_files = {
-            hidden = true,
+            hidden = false,
             follow = true,
-            find_command = { "fd", "-I", "-H", "-t", "f", "--strip-cwd-prefix" },
+            find_command = { "fd", "-t", "f", "--strip-cwd-prefix" },
           },
         },
         extensions = {
