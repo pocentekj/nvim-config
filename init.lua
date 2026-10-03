@@ -41,7 +41,6 @@ vim.g.loaded_netrwPlugin = 1
 -- Filetype-specific indentation
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
-    "c",
     "html",
     "css",
     "sass",
