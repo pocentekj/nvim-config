@@ -23,6 +23,9 @@ vim.keymap.set('n', '<C-s>', function()
   vim.cmd('mksession!')
 end, { noremap = true, silent = true })
 
+-- Close session
+vim.keymap.set('n', '<C-c>', ':CloseProject<CR>', { noremap = true })
+
 -- Toggle wrap lines
 vim.keymap.set("n", "<leader>z", function()
   vim.opt_local.wrap = not vim.opt_local.wrap:get()
