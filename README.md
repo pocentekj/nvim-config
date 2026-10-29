@@ -9,3 +9,7 @@ By default, it uses *basic* profile configuration. It's possible to load it in *
 ```bash
 NVIM_PROFILE="full"
 ```
+
+## License
+
+[Unlicense](https://unlicense.org/). See [LICENSE](LICENSE) for details.
