@@ -42,6 +42,7 @@ vim.g.loaded_netrwPlugin = 1
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "html",
+    "xml",
     "css",
     "sass",
     "less",
